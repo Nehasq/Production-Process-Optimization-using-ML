@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="../static/style.css">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <title>Optimization</title>
+    <style>
+        body,
+        html {
+            height: 100%;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+
+        /* Add styles to the form container */
+        .container {
+            background-color: rgba(0, 0, 0, 0.4);
+            padding-top: 60px;
+            height:750px;
+            max-width: 500px;
+            margin-left: 100px;
+            text-align: center;
+            padding-left: 30px;
+            color: white;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
+            border-radius: 5px;
+            margin-top: -746px;
+
+        }
+
+        /* Full-width input fields
+        input[type=text],
+        input[type=password] {
+            width: 100%;
+            padding: 15px;
+            margin: 5px 0 22px 0;
+            border: none;
+            background: #f1f1f1;
+        }
+
+        input[type=text]:focus,
+        input[type=password]:focus {
+            background-color: #ddd;
+            outline: none;
+        }
+
+        /* Set a style for the submit button */
+        /* .btn {
+            background-color: #077ac2;
+            color: white;
+            padding: 16px 20px;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            opacity: 0.9;
+        }
+
+        .btn:hover {
+            opacity: 1;
+        }  */
+    </style>
+</head>
+
+
+<body>
+
+    <div class="topnav">
+        <img src="../static/title.jpg" >
+        <a class="active" href="./home">Home</a>
+        <a href="./analysis">Data Analytics</a>
+        <a href="./optimization">Optimization</a>
+        <a href="./forecast">Forecast</a>
+        <a href="./about">About</a>
+    </div>
+    <br>
+    <!-- Contact Start -->
+    <div class="background">
+
+        <form action="http://127.0.0.1:3000/optimize" method="POST" class="material_form">
+            <div class="name-item">
+
+                <select name="material_type" id="material_type">
+                    <option value="Metallized 15">Metallized 15</option>
+                    <option value="Metallized 18">Metallized 18</option>
+                    <option value="Metallized 18 both side treated">Metallized 18 both side treated
+                    </option>
+                    <option value="Metallized 20">Metallized 20</option>
+                    <option value="Metallized broad seal 15">Metallized broad seal 15</option>
+                    <option value="Metallized broad seal 18">Metallized broad seal 18</option>
+                    <option value="Metallized broad seal high barrier  15">Metallized broad seal high
+                        barrier 15</option>
+                    <option value="Metallized broad seal high barrier 18">Metallized broad seal high
+                        barrier 18</option>
+                    <option value="Metallized ultra high barrier 15">Metallized ultra high barrier 15
+                    </option>
+                    <option value="CPP Metallized">CPP Metallized</option>
+                </select>
+            </div>
+
+            <br>
+
+
+            <div class="control-group">
+                <input id="qty" type="number" min="0" name="quantity" placeholder="Enter Quantity in Kgs" required=""
+                    style="width: 474px;height: 46px;">
+            </div>
+            <br>
+
+
+            <div class="control-group">
+                <input type="number" name="deadline_days" min="0" placeholder="Enter Duration" required style="
+                      
+                                                      width: 474px;
+                                                      height: 46px;
+                                                  ">
+            </div>
+            <br>
+
+
+
+            <div>
+                <button class="btn btn-primary py-2 px-4" type="submit" id="sendMessageButton"
+                    style="text-align: center;">Submit</button>
+            </div>
+            <br>
+            <div class="item">
+                <p>Output</p>
+                <textarea name="output" rows="15" cols="60" style="
+                      
+                                              width: 474px;
+                                                      height: 180px;
+                                                  ">{{result}}</textarea>
+            </div>
+
+
+        </form>
+
+
+        <div class="container">
+            <div class="text-center pb-2">
+                <p class="section-title px-5"><span class="px-2">lets check your machine utilization</span></p>
+                <h1 class="mb-4">Machine Optimization</h1>
+            </div>
+            <div class="row">
+                <div class="col-lg-7 mb-5">
+                    <div class="col-lg-5 mb-5">
+                        <div class="d-flex">
+                            <i class="fa fa-hand-pointer d-inline-flex align-items-center justify-content-center bg-primary text-secondary rounded-circle"
+                                style="width: 45px; height: 45px;"></i>
+                            <div class="pl-3">
+                                <h5>Select Metallized Type</h5>
+                                <p>You have 10 options. Select any metallized type out of them</p>
+                            </div>
+                        </div>
+                        <div class="d-flex">
+                            <i class="fa  fa-plus d-inline-flex align-items-center justify-content-center bg-primary text-secondary rounded-circle"
+                                style="width: 45px; height: 45px;"></i>
+                            <div class="pl-3">
+                                <h5>Enter Quantity</h5>
+                                <p>Enter the quantity you want to produce in Kgs</p>
+                            </div>
+                        </div>
+                        <div class="d-flex">
+                            <i class="fa fa-clock d-inline-flex align-items-center justify-content-center bg-primary text-secondary rounded-circle"
+                                style="width: 45px; height: 45px;"></i>
+                            <div class="pl-3">
+                                <h5>Enter Duration</h5>
+                                <p>Entered duration must be in days, if not then chovert it into days.</p>
+                            </div>
+                        </div>
+                        <div class="d-flex">
+                            <i class="fa fa-check d-inline-flex align-items-center justify-content-center bg-primary text-secondary rounded-circle"
+                                style="width: 45px; height: 45px;"></i>
+                            <div class="pl-3">
+                                <h5>Result</h5>
+                                <p>After submitting check the result.</p>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+
+            </div>
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+    </div>
+
+</body>
+
+</html>
